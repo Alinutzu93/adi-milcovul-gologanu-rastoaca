@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rețea gaze naturale · Milcovul – Gologanu – Răstoaca</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23fca311%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="leaflet.css?v=20261208205920">
+<link rel="stylesheet" href="leaflet.css?v=20261214160254">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -93,7 +93,7 @@ h3{margin:16px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.8px
 <div id="map"><div class="bm" id="bm"><span data-k="str" class="on">Stradal</span><span data-k="sat">Satelit</span></div></div>
 <div id="toast"></div>
 <div id="loading">Se încarcă harta…</div>
-<script src="leaflet.js?v=20261208205920"></script>
+<script src="leaflet.js?v=20261214160254"></script>
 <script>
 (function(){
 'use strict';
@@ -230,7 +230,8 @@ function perioada(Z){var ult=ULTIMA;
 // ----- linkuri directe
 function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^\s*(strada|str\.?)\s*/,'').trim()}
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2500)}
-function copiaza(h){var u=location.origin+location.pathname+h;
+var PUB='';
+function copiaza(h){var b=PUB?(/^https?:/.test(PUB)?PUB:'https://'+PUB).replace(/\/?$/,'/'):location.origin+location.pathname;var u=b+h;
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(function(){toast('Linkul a fost copiat')},function(){window.prompt('Copiază linkul:',u)});
   else window.prompt('Copiază linkul:',u)}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-link]');if(a){e.preventDefault();copiaza(a.getAttribute('data-link'))}});
@@ -265,7 +266,7 @@ document.getElementById('grip').onclick=function(){document.getElementById('side
 
 // ----- încărcare
 fetch('data/meta.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(M){
-  V=M.versiune;document.getElementById('upd').textContent='Actualizat: '+M.actualizat;
+  V=M.versiune;PUB=M.adresa_publica||'';document.getElementById('upd').textContent='Actualizat: '+M.actualizat;
   ULTIMA=M.ultima||'';grafic(M.zile||[]);perioada(M.zile||[]);
   var T=M.total,pc=T.proiectat_km?T.executat_km/T.proiectat_km*100:0;
   document.getElementById('pt').textContent=fmt(pc,1)+' %';document.getElementById('pb').style.width=Math.min(pc,100)+'%';
